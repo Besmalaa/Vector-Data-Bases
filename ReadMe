@@ -1,0 +1,65 @@
+#  RAG Chat with Vector Database (PDF-based)
+Important Note:
+Before Running this project it is necessary to change the urls of :
+PDF_FOLDER = r"C:\Users\LENOVO T14S\Downloads\bonus_pdf"
+PERSIST_DIR = r"C:\Users\LENOVO T14S\Downloads\chromadb_data"
+->To their corresponding placement in the workspace. 
+# 💬 RAG Chat with Vector Database (PDF-based)
+
+## Description
+This project implements a **Retrieval-Augmented Generation (RAG) Question-Answering system** using **local PDF documents**.
+
+It combines:  
+- a **vector database (ChromaDB)** for semantic search,  
+- **Sentence Transformers embeddings**,  
+- **automatic question paraphrasing (T5)**,  
+- **explanatory answer generation (BART)**,  
+- an **interactive Streamlit interface**.  
+
+The system allows users to ask questions in natural language and receive answers **based solely on the content of the indexed PDFs**.
+
+---
+
+## System Architecture
+1. Extract text from PDF files (PyMuPDF)  
+2. Split text into chunks with overlap  
+3. Filter out non-informative sections  
+4. Vectorize chunks (SentenceTransformer)  
+5. Store vectors in ChromaDB  
+6. Paraphrase the user’s question (T5)  
+7. Perform semantic search in the vector database  
+8. Generate the final answer (BART)  
+
+---
+
+## Technologies Used
+- Python 3.x  
+- Streamlit  
+- ChromaDB  
+- PyMuPDF (fitz)  
+- Sentence Transformers  
+- Hugging Face Transformers (BART, T5)  
+- PyTorch  
+
+---
+
+## Project Structure
+```text
+project/
+│── app.py              # Streamlit application (main script)
+│── requirements.txt    # Python dependencies
+│── README.md
+│── bonus_pdf/          # Folder containing PDFs to index
+│── chromadb_data/      # Persistent vector database
+
+
+***Installation: 
+git clone <repository-url>
+cd <project-folder>
+
+**Install Dependecis : 
+pip install -r requirements.txt
+
+** To run the application :
+ streamlit run Interface.py
+
